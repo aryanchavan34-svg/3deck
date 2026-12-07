@@ -1,0 +1,1 @@
+Before publishing, replace SECURITY_CONTACT_EMAIL in SECURITY.md with a monitored private contact address or enable GitHub private vulnerability reporting.
