@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  spotifyId   String   @unique
+  displayName String
+  createdAt   DateTime @default(now())
+  events      ListeningEvent[]
+  playlists   PlaylistOrder[]
+}
+
+model PlaylistOrder {
+  id        String   @id @default(cuid())
+  userId    String
+  spotifyPlaylistId String
+  position  Int
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([userId, spotifyPlaylistId])
+  @@index([userId, position])
+}
+
+model ListeningEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  spotifyTrackId String
+  playedAt    DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, playedAt])
+}
